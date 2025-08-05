@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="p-4 rounded" style="background: linear-gradient(135deg,#5f2c82,#48dbfb);
+color: white;">
+    <h2>Welcome, {{ user.username }}!</h2>
+    {% if reminder %}
+        <p class="mb-0">{{ reminder }}</p>
+    {% endif %}
+    <div class="mt-2 text-end">
+        <a href="{% url 'add_exam' %}" class="btn btn-light shadow">Add Exam</a>
+    </div>
+</div>
+
+<div class="mt-4">
+  <div class="card p-3 shadow">
+    <table class="table border">
+      <thead>
+        <tr>
+          <th>Subject</th>
+          <th>Exam Date</th>
+          <th>Days Left</th>
+          <th>Study Suggestion</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for exam in exams %}
+        <tr class="{% if exam.days_left <= 3 %}table-danger{% elif exam.days_left <= 7 %}table-warning{% else %}table-success{% endif %}">
+          <td><strong>{{ exam.subject }}</strong></td>
+          <td>{{ exam.exam_date|date:"M. d, Y" }}</td>
+          <td>
+            {% if exam.days_left > 0 %}
+              {{ exam.days_left }} days left
+            {% elif exam.days_left == 0 %}
+              Today
+            {% else %}
+              Passed
+            {% endif %}
+          </td>
+          <td>{{ exam.study_suggestion }}</td>
+          <td>
+            <a href="{% url 'edit_exam' exam.id %}" class="btn btn-sm btn-outline-primary">Edit</a>
+            <a href="{% url 'delete_exam' exam.id %}" class="btn btn-sm btn-outline-danger">Delete</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" class="text-center">No exams added yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

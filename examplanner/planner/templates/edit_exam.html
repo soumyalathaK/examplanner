@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4 shadow">
+    <h2 class="text-center text-primary mb-3">Edit Exam</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-success w-100">Update</button>
+    </form>
+    <div class="mt-2 text-center">
+        <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

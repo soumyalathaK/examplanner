@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4 shadow">
+  <h3 class="text-center text-danger">Delete Exam</h3>
+  <p>Are you sure you want to delete the exam <strong>{{ exam.subject }}</strong> scheduled on <strong>{{ exam.exam_date|date:"M. d, Y" }}</strong>?</p>
+  <form method="POST">
+    {% csrf_token %}
+    <button class="btn btn-danger">Yes, Delete</button>
+    <a href="{% url 'dashboard' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}
